@@ -8,6 +8,7 @@ Tant qu'un fichier est absent, la fenêtre affiche « Démo vidéo en préparati
 | Mizan — Assistant juridique marocain | `mizan-assistant-juridique.mp4` |
 | StudyAbroad AI — Chatbot d'études à l'étranger | `studyabroad-ai.mp4` |
 | ContentFlow AI — Automatisation de contenus | `contentflow-ai.mp4` |
+| Prévision de l'attrition télécom (MLOps) | `mlops-churn.mp4` |
 | IA : Générateur d'hypothèses (RAG) | `rag-hypotheses.mp4` |
 | Mentor Clean Code (SMA) | `mentor-clean-code.mp4` |
 | Segmentation de tumeurs cérébrales | `segmentation-tumeurs.mp4` |
