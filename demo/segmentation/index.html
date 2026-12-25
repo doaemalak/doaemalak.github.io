@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NeuroSeg — U-Net — démo</title><link rel="stylesheet" href="../ui.css"></head>
+<body><header class="top"><b>NeuroSeg — U-Net</b><a href="../../#projets">← Portfolio</a></header>
+<main><h1>Où se trouve la tumeur sur cette coupe IRM ?</h1><p class="lead">Le U-Net entraîné sur BraTS 2021 calcule, pour chaque pixel, la probabilité d'appartenir à la tumeur. Comparez l'IRM et le résultat.</p><p class="note">Démo en ligne sur une coupe déjà analysée par le modèle (volume BraTS2021_00000, coupe 90). Le modèle n'est pas exécuté ici et on ne peut pas envoyer d'image. Projet académique, pas un dispositif médical.</p>
+<div class="grid"><section class="panel"><div class="row" style="margin-bottom:12px"><button class="g on" data-m="overlay">Zone tumorale</button><button class="g" data-m="proba">Carte de probabilités</button></div>
+<div style="position:relative;aspect-ratio:1;background:#000;border-radius:10px;overflow:hidden"><img src="irm.jpg" alt="Coupe IRM d'origine" style="position:absolute;inset:0;width:100%;height:100%"><img id="o" src="overlay.jpg" alt="Résultat du modèle" style="position:absolute;inset:0;width:100%;height:100%"></div>
+<label style="margin-top:14px">IRM d'origine ↔ résultat du modèle<input type="range" id="s" min="0" max="100" value="100"></label></section>
+<section class="panel"><h2>Résultat de l'analyse</h2><div class="big">7,0 %</div><p class="mut">de la coupe classée comme tumeur</p><table><tr><td>Pixels analysés</td><td class="num">16 384 (128 × 128)</td></tr><tr><td>Pixels tumoraux</td><td class="num">1 147</td></tr><tr><td>Seuil de décision</td><td class="num">0,5</td></tr><tr><td>Dice de validation du modèle</td><td class="num">0,80</td></tr></table>
+<h3>Comment ça marche</h3><p class="mut">L'image est redimensionnée et normalisée, puis le U-Net produit la carte de probabilités. Rouge foncé : le modèle est sûr. Jaune et vert : il hésite. Les pixels au-dessus de 0,5 forment la zone rouge.</p></section></div>
+</main><script src="app.js"></script></body></html>

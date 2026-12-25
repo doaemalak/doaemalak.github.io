@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barrages du Tensift · Suivi des réserves</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3c5 7 10 12.5 10 18a10 10 0 0 1-20 0C6 15.5 11 10 16 3z' fill='%231B6FAE'/></svg>">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 7 10 12.5 10 18a10 10 0 0 1-20 0C6 15.5 11 10 16 3z"/></svg>
+      <div><strong>Tensift</strong><span>Réserves des barrages</span></div>
+    </div>
+    <nav>
+      <p class="nav-label">Suivi</p>
+      <a href="#/" data-page="overview"><i>◎</i>Vue d'ensemble</a>
+      <a href="#/barrages" data-page="barrages"><i>▤</i>Barrages</a>
+      <p class="nav-label">Analyses</p>
+      <a href="#/analyses" data-page="analyses"><i>⌗</i>Analyses Spark SQL</a>
+      <a href="#/previsions" data-page="previsions"><i>↗</i>Prévisions J+7</a>
+      <p class="nav-label">Système</p>
+      <a href="#/donnees" data-page="donnees"><i>⛁</i>Données & pipeline</a>
+    </nav>
+    <div class="side-status" id="side-status"></div>
+    <p class="side-foot">Données : Agence du bassin hydraulique de Tensift, via <a id="src-link" target="_blank" rel="noopener">data.gov.ma</a>.<br>Traitement : Apache Spark.<br><b>Démo en ligne</b> : résultats Spark figés, sans serveur.</p>
+  </aside>
+
+  <main id="app" aria-live="polite">
+    <div class="loading"><span></span>Chargement…</div>
+  </main>
+
+  <script src="echarts.min.js"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>

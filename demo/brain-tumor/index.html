@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brain Tumor Detector — démo</title><link rel="stylesheet" href="../ui.css"></head>
+<body><header class="top"><b>Brain Tumor Detector</b><a href="../../#projets">← Portfolio</a></header>
+<main><h1>Tumeur ou cerveau sain ? À vous, puis au modèle</h1><p class="lead">Regardez la coupe IRM, donnez votre avis, puis comparez avec celui du ResNet50 entraîné sur BraTS 2021.</p><p class="note">Démo en ligne sur deux coupes déjà analysées par le modèle. Il n'est pas exécuté ici et on ne peut pas envoyer d'image. Projet académique, pas un dispositif médical.</p>
+<div class="row" style="margin-bottom:16px"><button class="g on" data-k="0">IRM n° 1</button><button class="g" data-k="1">IRM n° 2</button></div><div class="grid"><section class="panel"><img id="i" src="a.jpg" alt="Coupe IRM axiale" style="width:100%;border-radius:10px;display:block"><p class="mut" id="n"></p></section>
+<section class="panel" aria-live="polite"><div id="ask"><h2>Votre avis</h2><p class="mut">Voyez-vous une tumeur sur cette coupe ?</p><div class="row"><button data-a="1">Tumeur</button><button data-a="0">Cerveau sain</button></div></div>
+<div id="res" hidden><h2>Avis du modèle</h2><div class="big" id="v"></div><p id="d" class="mut"></p><div class="bar"><i id="b"></i></div><h3 id="y"></h3></div><h3>Traitement de l'image</h3><p class="mut">Coupe axiale 75 extraite du fichier NIfTI, contraste amélioré (CLAHE), normalisation Z-Score, puis réseau en 128 × 128.</p></section></div>
+</main><script src="app.js"></script></body></html>

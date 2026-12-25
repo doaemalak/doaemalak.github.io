@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analyse de sentiments Yelp — démo</title><link rel="stylesheet" href="../ui.css"></head>
+<body><header class="top"><b>Analyse de sentiments Yelp</b><a href="../../#projets">← Portfolio</a></header>
+<main><h1>Cet avis est-il positif ou négatif ?</h1><p class="lead">Écrivez un avis de restaurant en anglais : le texte est nettoyé, vectorisé en TF-IDF, puis classé par une régression logistique, directement dans votre navigateur.</p><p class="note">Le modèle de cette démo est réentraîné avec la même méthode sur 30 400 avis Yelp (90,6 % de bonnes réponses sur 7 600 avis de test). Dans le projet complet, 560 000 avis donnent 91,5 %.</p>
+<div class="panel"><label for="t">Avis client (en anglais)</label><textarea id="t" rows="4">The food was amazing and the staff very friendly, but we waited an hour for a table.</textarea>
+<div class="row" style="margin-top:10px"><button class="g ex">Great pizza, friendly staff, I will definitely come back!</button><button class="g ex">Cold food, rude waiter and overpriced. Never again.</button><button class="g ex">The room was not clean and nobody answered the phone.</button></div></div>
+<div class="grid"><section class="panel" aria-live="polite"><h2>Prédiction</h2><div class="big" id="v"></div><p class="mut" id="p"></p><div class="bar"><i id="b"></i></div><h3>Mots qui ont compté</h3><div id="w"></div></section>
+<section class="panel"><h2>Texte nettoyé</h2><p class="mut">Minuscules, sans chiffres, ponctuation ni mots vides. Les négations (not, no, never…) sont gardées.</p><pre id="c"></pre></section></div>
+<section class="panel" style="margin-top:18px"><h2>Méthodes comparées dans le projet</h2><div class="scroll"><table><thead><tr><th>Méthode</th><th class="num">Accuracy</th><th class="num">F1</th><th class="num">Temps</th></tr></thead><tbody id="m"></tbody></table></div><p class="mut">DistilBERT est évalué sur 500 avis, les autres méthodes sur 112 000.</p></section>
+</main><script src="app.js"></script></body></html>

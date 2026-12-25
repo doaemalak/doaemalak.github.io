@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StudyAbroad AI — démo</title><link rel="stylesheet" href="../ui.css"></head>
+<body><header class="top"><b>StudyAbroad AI</b><a href="../../#projets">← Portfolio</a></header>
+<main><h1>Une question sur vos études à l'étranger ?</h1><p class="lead">Choisissez un pays et une question. Chaque réponse cite la page officielle dont elle vient et la date à laquelle le chatbot l'a relue.</p><p class="note">Démo en ligne : 66 réponses réelles du chatbot, enregistrées pendant son évaluation (automne 2026). Aucun modèle ne tourne ici, et les règles ont pu changer : vérifiez toujours la page officielle.</p>
+<div class="row" id="pays" style="margin-bottom:16px"></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"><section class="panel"><form id="f" class="row" style="flex-wrap:nowrap"><input id="q" aria-label="Votre question" placeholder="Ex. : combien d'heures puis-je travailler ?"><button>Chercher</button></form><h3>Questions disponibles</h3><div id="l" style="max-height:420px;overflow:auto;display:grid;gap:8px"></div></section>
+<section class="panel" aria-live="polite"><h2 id="h">Réponse</h2><p class="mut" id="st">Choisissez une question.</p><div id="a" style="white-space:pre-wrap;overflow-wrap:anywhere"></div></section></div>
+</main><script src="app.js"></script></body></html>

@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mentor Clean Code — démo</title><link rel="stylesheet" href="../ui.css"></head>
+<body><header class="top"><b>Mentor Clean Code</b><a href="../../#projets">← Portfolio</a></header>
+<main><h1>Votre code marche. Mais est-il propre ?</h1><p class="lead">Choisissez un exemple de code Java : trois agents l'analysent, le corrigent, puis expliquent les changements à l'étudiant.</p><p class="note">Démo en ligne : réponses générées à l'avance avec les consignes des trois agents du projet et le modèle local qwen2.5:7b, sans le RAG sur le livre Clean Code. Une IA peut se tromper : relisez le code proposé.</p>
+<div class="row" id="c" style="margin-bottom:16px"></div><div class="panel"><h2>Code de l'étudiant</h2><pre id="s"></pre><button id="go" style="margin-top:14px">Lancer les agents</button></div><ol class="steps" id="st"><li>Agent Mentor</li><li>Agent Correcteur</li><li>Agent Pédagogue</li></ol><div id="r" aria-live="polite"></div>
+</main><script src="app.js"></script></body></html>

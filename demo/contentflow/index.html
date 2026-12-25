@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContentFlow AI — Démo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">CF</span>
+    <div>
+      <h1>ContentFlow AI</h1>
+      <p>Une source, trois réseaux, une seule voix de marque</p>
+    </div>
+  </div>
+  <span id="mode" class="badge">…</span>
+</header>
+
+<main>
+<p style="margin:0 0 14px;font-size:14px"><a href="../../#projets">← Portfolio</a> · Démo en ligne : trois idées déjà traitées par le vrai pipeline (qwen2.5:7b, RAG, garde-fous). Choisissez-en une, puis générez.</p>
+  <section class="panel input-panel">
+    <label for="src">Idée brute (choisissez un exemple)</label>
+    <textarea id="src" rows="3" readonly placeholder="Cliquez sur un exemple ci-dessous."></textarea>
+    <div class="row">
+      <div class="chips">
+        <button class="chip" data-ex="Nous lançons un atelier de 2 heures pour aider les PME à automatiser la rédaction de leurs devis avec l'IA.">Nouvelle offre</button>
+        <button class="chip" data-ex="Retour d'expérience : un client a réduit de 60 % le temps de traitement de son service client grâce à un tri automatique des e-mails.">Cas client</button>
+        <button class="chip" data-ex="Pourquoi un humain doit toujours valider les contenus générés par l'IA avant publication.">Point de vue</button>
+      </div>
+      <button id="go" class="primary">Générer les 3 versions</button>
+    </div>
+  </section>
+
+  <ol class="steps" id="steps">
+    <li data-step="0"><b>1</b> Source</li>
+    <li data-step="1"><b>2</b> RAG brand voice</li>
+    <li data-step="2"><b>3</b> 3 agents en parallèle</li>
+    <li data-step="3"><b>4</b> Garde-fous</li>
+    <li data-step="4"><b>5</b> Validation humaine</li>
+  </ol>
+
+  <section class="panel rag hidden" id="rag">
+    <h2>Contexte récupéré par le RAG <small>similarité cosinus · embeddings multilingual-e5 · ChromaDB</small></h2>
+    <div id="ragList" class="rag-list"></div>
+  </section>
+
+  <section class="cards" id="cards">
+    <article class="card li" data-net="linkedin">
+      <header><span class="net">in</span> LinkedIn <span class="meta"></span></header>
+      <div class="body empty">Le brouillon LinkedIn apparaîtra ici.</div>
+      <footer></footer>
+    </article>
+    <article class="card x" data-net="x">
+      <header><span class="net">X</span> X (Twitter) <span class="meta"></span></header>
+      <div class="body empty">Le post ou thread X apparaîtra ici.</div>
+      <footer></footer>
+    </article>
+    <article class="card ig" data-net="instagram">
+      <header><span class="net">◎</span> Instagram <span class="meta"></span></header>
+      <div class="body empty">La légende Instagram apparaîtra ici.</div>
+      <footer></footer>
+    </article>
+  </section>
+
+  <section class="panel">
+    <h2>File de validation <small>gardée dans la page, effacée au rechargement</small></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Sujet</th><th>Réseau</th><th>Statut</th></tr></thead>
+        <tbody id="queue"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

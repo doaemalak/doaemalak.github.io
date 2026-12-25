@@ -1,13 +1,14 @@
 # Vidéos de démonstration
 
-Déposez ici chaque vidéo avec **exactement** ce nom. Le bouton « Démo » de la carte la lira automatiquement.
-Tant qu'un fichier est absent, la fenêtre affiche « Démo vidéo en préparation » avec un lien vers le dépôt GitHub.
+Déposez ici chaque vidéo avec **exactement** ce nom. Le bouton « Vidéo » de la carte la lira automatiquement.
+Tant qu'un fichier est absent, la fenêtre affiche « Démo vidéo en préparation ».
 
 | Projet | Nom du fichier |
 |---|---|
 | Mizan — Assistant juridique marocain | `mizan-assistant-juridique.mp4` |
 | StudyAbroad AI — Chatbot d'études à l'étranger | `studyabroad-ai.mp4` |
 | ContentFlow AI — Automatisation de contenus | `contentflow-ai.mp4` |
+| Génération de QCM avec validation automatique | `qcm.mp4` |
 | Prévision de l'attrition télécom (MLOps) | `mlops-churn.mp4` |
 | Barrages du Tensift (Big Data / Spark) | `barrages-tensift.mp4` |
 | IA : Générateur d'hypothèses (RAG) | `rag-hypotheses.mp4` |
