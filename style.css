@@ -745,6 +745,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .project-card__thumb--9 { background-image: radial-gradient(circle at 75% 70%, #f0abfc, #4a044e 70%); }
 .project-card__thumb--10 { background-image: radial-gradient(circle at 50% 25%, #9333ea, #2e1065 70%); }
 .project-card__thumb--11 { background-image: radial-gradient(circle at 35% 75%, #c4b5fd, #3b0764 70%); }
+.project-card__thumb--12 { background-image: radial-gradient(circle at 65% 30%, #818cf8, #2e1065 70%); }
 /* Mizan : nom en arabe (police chargée par la page de démo, repli système ici) */
 .project-card__glyph--ar { font-family: "Amiri", "Traditional Arabic", "Segoe UI", serif; font-size: 3.4rem; }
 
