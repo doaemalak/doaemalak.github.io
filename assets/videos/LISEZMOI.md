@@ -11,6 +11,7 @@ Tant qu'un fichier est absent, la fenêtre affiche « Démo vidéo en préparati
 | Génération de QCM avec validation automatique | `qcm.mp4` |
 | Prévision de l'attrition télécom (MLOps) | `mlops-churn.mp4` |
 | Barrages du Tensift (Big Data / Spark) | `barrages-tensift.mp4` |
+| PlaceLibre — Détection de places de parking | `placelibre.mp4` |
 | IA : Générateur d'hypothèses (RAG) | `rag-hypotheses.mp4` |
 | Mentor Clean Code (SMA) | `mentor-clean-code.mp4` |
 | Segmentation de tumeurs cérébrales | `segmentation-tumeurs.mp4` |

@@ -1,0 +1,6 @@
+.demo-note{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;margin:0;padding:10px 24px;background:#FFF6DC;color:#2B2E33;border-bottom:1px solid #F0D48A;font-size:14px;line-height:1.45}
+.demo-note span{flex:1 1 320px;max-width:110ch}
+.demo-note a{color:#1F5FAF;font-weight:600;text-decoration:none;white-space:nowrap}
+.demo-note a:hover{text-decoration:underline}
+#logout{display:none}
+.drop{cursor:default}

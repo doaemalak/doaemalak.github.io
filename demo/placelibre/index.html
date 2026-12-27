@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlaceLibre — démo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F5FAF'/%3E%3Ctext x='16' y='24' font-family='Arial' font-weight='700' font-size='22' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-p" aria-hidden="true">P</span><span class="brand-name" data-app-name>PlaceLibre</span></div>
+    <label class="lot-picker">
+      <span>Parking</span>
+      <select id="layout" disabled aria-describedby="layout-help">
+        <option value="auto">Reconnaître automatiquement</option>
+      </select>
+    </label>
+    <span id="layout-help" class="visually-hidden">Choisissez la caméra, ou laissez l'application la reconnaître à partir de la photo.</span>
+    <p class="status" id="status" role="status"><span class="dot"></span><span>Connexion…</span></p>
+    <button type="button" class="btn-ghost btn-small" id="logout" hidden>Se déconnecter</button>
+  </header>
+
+  <div class="gate" id="gate" hidden>
+    <form class="gate-card" id="gate-form" autocomplete="off">
+      <span class="brand-p" aria-hidden="true">P</span>
+      <h2>Accès réservé</h2>
+      <p class="muted">Saisissez la clé d'accès fournie par l'administrateur du parking.</p>
+      <label for="key">Clé d'accès</label>
+      <input id="key" type="password" spellcheck="false" placeholder="pl_…" required maxlength="128">
+      <p class="gate-error" id="gate-error" role="alert" hidden></p>
+      <button type="submit" class="btn">Se connecter</button>
+      <p class="gate-note">La clé est gardée uniquement dans cet onglet et oubliée à sa fermeture.</p>
+    </form>
+  </div>
+
+  <p class="demo-note"><span><strong>Démo en ligne.</strong> Voici la vraie interface, avec les résultats déjà calculés par le modèle sur trois photos de test. Le modèle n'est pas exécuté ici : on ne peut pas envoyer sa propre photo. Photos : base PKLot (Almeida et al., 2015).</span> <a href="../../#projets">← Portfolio</a></p>
+
+  <main>
+    <section class="sign" aria-labelledby="sign-label">
+      <h1 id="sign-label" class="visually-hidden">Places libres</h1>
+      <canvas id="led" class="led" role="img" aria-label="Aucune photo analysée"></canvas>
+      <p class="sign-sub" id="sign-sub">Choisissez une photo d'exemple pour compter les places libres.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="stage" aria-label="Photo du parking">
+        <label class="drop" id="drop" for="file">
+          <input id="file" type="file" disabled accept="image/jpeg,image/png">
+          <span class="bay" aria-hidden="true"></span>
+          <span class="drop-title">Choisissez une photo d'exemple</span>
+          <span class="drop-help">dans le panneau « Essayer avec une photo d'exemple »</span>
+        </label>
+        <div class="viewer" id="viewer" hidden>
+          <canvas id="photo" tabindex="0" aria-label="Photo annotée : passez sur une place pour voir son détail"></canvas>
+          <div class="tooltip" id="tooltip" hidden></div>
+          <div class="viewer-bar">
+            <div class="filters" role="group" aria-label="Places affichées">
+              <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">Toutes</button>
+              <button type="button" class="chip" data-filter="free" aria-pressed="false">Libres</button>
+              <button type="button" class="chip" data-filter="check" aria-pressed="false">À vérifier</button>
+            </div>
+            <div class="viewer-actions">
+              <button type="button" class="btn-ghost" id="download">Télécharger l'image annotée</button>
+              <button type="button" class="btn" id="another">Analyser une autre photo</button>
+            </div>
+          </div>
+        </div>
+        <div class="loading" id="loading" hidden><span class="spinner"></span>Analyse de la photo…</div>
+      </section>
+
+      <aside class="panel" aria-label="Résultat">
+        <div class="panel-empty" id="panel-empty">
+          <h2>Comment lire le résultat</h2>
+          <ul class="legend">
+            <li><span class="sw sw-free"></span>Libre</li>
+            <li><span class="sw sw-occ"></span>Occupée</li>
+            <li><span class="sw sw-check"></span>À vérifier : le modèle n'est pas sûr de lui</li>
+          </ul>
+          <p class="muted">Pour chaque place, le modèle donne un niveau de confiance. Quand il hésite, la place est
+            signalée et le nombre de places libres est donné sous forme de fourchette.</p>
+          <h2>Essayer avec une photo d'exemple</h2>
+          <div class="samples" id="samples"></div>
+        </div>
+
+        <div class="panel-result" id="panel-result" hidden>
+          <p class="visually-hidden" id="message" aria-live="polite"></p>
+          <ul class="warnings" id="warnings"></ul>
+
+          <h2>Places à vérifier <span class="count" id="check-count"></span></h2>
+          <p class="muted" id="check-empty">Aucune : le modèle est confiant pour toutes les places.</p>
+          <ul class="check-list" id="check-list"></ul>
+
+          <h2>Détail</h2>
+          <dl class="facts" id="facts"></dl>
+
+          <ul class="legend legend-inline">
+            <li><span class="sw sw-free"></span>Libre</li>
+            <li><span class="sw sw-occ"></span>Occupée</li>
+            <li><span class="sw sw-check"></span>À vérifier</li>
+          </ul>
+        </div>
+
+        <div class="error" id="error" role="alert" hidden></div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="demo.js"></script>
+  <script src="led.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
